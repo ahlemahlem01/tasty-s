@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Coverflow - Stunning Gallery Effects</title>
+    
+</head>
+<body>
+    <!-- Fixed Header -->
+   <!-- Fixed Header -->
+<header id="header">
+  <div class="header-content">
+    <a href="#home" class="logo-container" (click)="onMenuItemClick($event, 'home')">
+      <div class="logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="10" y="25" width="15" height="50" fill="url(#grad1)" transform="rotate(-15 17.5 50)" />
+          <rect x="35" y="15" width="15" height="70" fill="url(#grad1)" />
+          <rect x="60" y="25" width="15" height="50" fill="url(#grad1)" transform="rotate(15 67.5 50)" />
+          <circle cx="50" cy="50" r="45" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.5" />
+        </svg>
+      </div>
+      <div class="logo-text">3D Coverflow</div>
+    </a>
+    <!-- Top Section -->
+<section class="top-section">
+  <p>📞 Contactez-nous: +216 12 345 678 | ✉️ info@example.com | 🕒 Disponible 24h/7j</p>
+</section>
+    <nav class="main-menu">
+      <a href="#home" class="menu-item active" (click)="onMenuItemClick($event, 'home')">home</a>
+      <a href="#about" class="menu-item" (click)="onMenuItemClick($event, 'about')">Location</a>
+      <a href="#services" class="menu-item" (click)="onMenuItemClick($event, 'services')">Menu</a>
+      <a href="#contact" class="menu-item" (click)="onMenuItemClick($event, 'contact')">Contact</a>
+      <a class="menu-item external" (click)="openExternalLink('https://github.com')">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-content">
+      <span>
+        <img [src]="currentHeroImage" [alt]="heroImageAlt" class="hero-image" />
+      </span>
+    </div>
+  </section>
+
+  <!-- Demo sections for scrolling -->
+</main>
+       <!-- Animated Banner -->
+        <div class="scrolling-banner">
+           <span> Tasty’s – Savourez l’instant! </span>
+        </div>
+       
+
+   <!-- Carousel Section with 3 Rows -->
+        <section class="carousel-section" id="menu" >
+            <div class="status-indicator">{{ statusText }}</div>
+            
+            <div class="carousel-rows-container" >
+                <!-- Row 1: Main Dishes -->
+                <div class="carousel-row"
+                     (touchstart)="onCarouselTouchStart($event, 0)"
+                     (touchend)="onCarouselTouchEnd($event, 0)">
+                    <div class="carousel-container">
+                        <div class="carousel-perspective">
+                            <div class="carousel" 
+                                 [id]="'carousel-' + 0" 
+                                 #carousel1
+                                 [style.transform]="'rotateY(' + carouselStates[0].rotation + 'deg)'">
+                                <div 
+                                    class="carousel-item" 
+                                    *ngFor="let item of mainDishes; let i = index"
+                                    (click)="onItemClick(0, i)"
+                                    [attr.data-id]="item.id"
+                                    [class.current]="i === carouselStates[0].currentIndex">
+                                    <img [src]="item.image" [alt]="item.name" class="carousel-image">
+                                    <div class="image-overlay"></div>
+                                    <div class="menu-info">
+                                        <h3 class="menu-title">{{ item.name }}</h3>
+                                        <p class="menu-price">{{ item.price }}</p>
+                                        <p class="menu-description">{{ item.description }}</p>
+                                    </div>
+                                    <div class="menu-category">{{ item.category }}</div>
+                                    <div class="availability-indicator" 
+                                         *ngIf="!item.available"
+                                         [class.unavailable]="!item.available">
+                                        Unavailable
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-controls carousel-prev" 
+                                (click)="rotateCarousel(0, -1)">❮</button>
+                        <button class="carousel-controls carousel-next" 
+                                (click)="rotateCarousel(0, 1)">❯</button>
+                    </div>
+                </div>
+
+                <!-- Row 2: Desserts -->
+                <div class="carousel-row"
+                     (touchstart)="onCarouselTouchStart($event, 1)"
+                     (touchend)="onCarouselTouchEnd($event, 1)">
+                    <div class="carousel-container">
+                        <div class="carousel-perspective">
+                            <div class="carousel" 
+                                 [id]="'carousel-' + 1" 
+                                 #carousel2
+                                 [style.transform]="'rotateY(' + carouselStates[1].rotation + 'deg)'">
+                                <div 
+                                    class="carousel-item " 
+                                    *ngFor="let item of desserts; let i = index"
+                                    (click)="onItemClick(1, i)"
+                                    [attr.data-id]="item.id"
+                                    [class.current]="i === carouselStates[1].currentIndex">
+                                    <img [src]="item.image" [alt]="item.name" class="carousel-image">
+                                    <div class="image-overlay"></div>
+                                    <div class="menu-info">
+                                        <h3 class="menu-title">{{ item.name }}</h3>
+                                        <p class="menu-price">{{ item.price }}</p>
+                                        <p class="menu-description">{{ item.description }}</p>
+                                    </div>
+                                    <div class="menu-category">{{ item.category }}</div>
+                                    <div class="availability-indicator" 
+                                         *ngIf="!item.available"
+                                         [class.unavailable]="!item.available">
+                                        Unavailable
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-controls carousel-prev" 
+                                (click)="rotateCarousel(1, -1)">❮</button>
+                        <button class="carousel-controls carousel-next" 
+                                (click)="rotateCarousel(1, 1)">❯</button>
+                    </div>
+                </div>
+  
+
+                <!-- Row 3: Beverages -->
+                <div class="carousel-row"
+                     (touchstart)="onCarouselTouchStart($event, 2)"
+                     (touchend)="onCarouselTouchEnd($event, 2)">
+                    <div class="carousel-container">
+                        <div class="carousel-perspective">
+                            <div class="carousel" 
+                                 [id]="'carousel-' + 2" 
+                                 #carousel3
+                                 [style.transform]="'rotateY(' + carouselStates[2].rotation + 'deg)'">
+                                <div 
+                                    class="carousel-item" 
+                                    *ngFor="let item of beverages; let i = index"
+                                    (click)="onItemClick(2, i)"
+                                    [attr.data-id]="item.id"
+                                    [class.current]="i === carouselStates[2].currentIndex">
+                                    <img [src]="item.image" [alt]="item.name" class="carousel-image">
+                                    <div class="image-overlay"></div>
+                                    <div class="menu-info">
+                                        <h3 class="menu-title">{{ item.name }}</h3>
+                                        <p class="menu-price">{{ item.price }}</p>
+                                        <p class="menu-description">{{ item.description }}</p>
+                                    </div>
+                                    <div class="menu-category">{{ item.category }}</div>
+                                    <div class="availability-indicator" 
+                                         *ngIf="!item.available"
+                                         [class.unavailable]="!item.available">
+                                        Unavailable
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-controls carousel-prev" 
+                                (click)="rotateCarousel(2, -1)">❮</button>
+                        <button class="carousel-controls carousel-next" 
+                                (click)="rotateCarousel(2, 1)">❯</button>
+                    </div>
+                </div>
+            </div>
+
+     
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Where you can find us </h2>
+                    <p class="section-subtitle">A revolutionary way to showcase your visual content with stunning 3D effects</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="feature-showcase">
+                        <div class="showcase-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="25" width="15" height="50" fill="white" transform="rotate(-15 17.5 50)" opacity="0.9" />
+                                <rect x="35" y="15" width="15" height="70" fill="white" />
+                                <rect x="60" y="25" width="15" height="50" fill="white" transform="rotate(15 67.5 50)" opacity="0.9" />
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="2" opacity="0.3" />
+                            </svg>
+                        </div>
+                        
+                        <h3 class="showcase-title">3D Coverflow</h3>
+                        <p class="showcase-description">Transform your image galleries into immersive 3D experiences</p>
+                        
+                        <div class="feature-badges">
+                            <span class="badge">HTML5</span>
+                            <span class="badge">CSS3</span>
+                            <span class="badge">JavaScript</span>
+                            <span class="badge">Responsive</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <h3>Elevate Your Gallery Experience</h3>
+                        <p>Transform the way you present images with our cutting-edge 3D coverflow technology. Create immersive, interactive galleries that captivate your audience and leave a lasting impression.</p>
+                        <p>Whether you're showcasing portfolio pieces, product images, or creating an interactive story, our 3D coverflow brings your content to life.</p>
+                        
+                        <ul class="feature-list">
+                            <li>Smooth 3D transitions with hardware acceleration</li>
+                            <li>Touch-enabled navigation for mobile devices</li>
+                            <li>Customizable autoplay and timing controls</li>
+                            <li>Keyboard navigation support</li>
+                            <li>Reflection effects for added depth</li>
+                        </ul>
+                        
+                        <a href="#contact" class="cta-button">
+                            Start Your Project →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">60fps</div>
+                    <div class="stat-label">Smooth Performance</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Responsive Design</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3D</div>
+                    <div class="stat-label">Visual Effects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Customization</div>
+                </div>
+            </div>
+        </section>
+<!-- Media Showcase Section -->
+<section class="media-showcase-section" id="media">
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">Our Work</h2>
+      <p class="section-subtitle">Showcasing our latest projects and creative endeavors</p>
+    </div>
+    
+    <!-- Video Section -->
+    <div class="video-section">
+      <h3 class="subsection-title">Featured Videos</h3>
+      <div class="video-grid">
+        <div class="video-item" *ngFor="let video of videos; let i = index">
+          <div class="video-container">
+            <video 
+              #videoPlayer
+              [poster]="video.thumbnail"
+              preload="metadata"
+              (click)="togglePlay(videoPlayer, i)"
+              [class.playing]="video.isPlaying">
+              <source [src]="video.url" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay" [class.hidden]="video.isPlaying">
+              <button class="play-btn" (click)="togglePlay(videoPlayer, i)">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="video-info">
+            <h4>{{ video.title }}</h4>
+            <p>{{ video.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Photo Gallery Section -->
+    <div class="photo-section">
+      <h3 class="subsection-title">Photo Gallery</h3>
+      <div class="photo-grid">
+        <div class="photo-item" 
+             *ngFor="let photo of photos; let i = index"
+             (click)="openLightbox(i)"
+             [style.background-image]="'url(' + photo.url + ')'">
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4>{{ photo.title }}</h4>
+              <p>{{ photo.category }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Description Section -->
+    <div class="description-section">
+      <div class="description-content">
+        <h3>{{ descriptionTitle }}</h3>
+        <p>{{ descriptionText }}</p>
+       
+      </div>
+    </div>
+  </div>
+  
+  <!-- Lightbox Modal -->
+  <div class="lightbox" [class.active]="lightboxActive" (click)="closeLightbox()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <button class="lightbox-close" (click)="closeLightbox()">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+      <img [src]="currentPhoto?.url" [alt]="currentPhoto?.title" *ngIf="currentPhoto">
+      <div class="lightbox-info" *ngIf="currentPhoto">
+        <h4>{{ currentPhoto.title }}</h4>
+        <p>{{ currentPhoto.description }}</p>
+      </div>
+      <button class="lightbox-nav prev" (click)="previousPhoto()" *ngIf="photos.length > 1">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </button>
+      <button class="lightbox-nav next" (click)="nextPhoto()" *ngIf="photos.length > 1">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+    
+
+  <!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <div class="footer-brand">
+                <h3>Tasty's</h3>
+                <p>Delicious experiences, crafted with love</p>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://facebook.com/tastysrestaurant" target="_blank" class="social-link facebook" aria-label="Follow us on Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    
+                    <a href="https://instagram.com/tastysrestaurant" target="_blank" class="social-link instagram" aria-label="Follow us on Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    
+                
+                    
+                    <a href="https://www.tiktok.com/@tastysrestaurant" target="_blank" class="social-link tiktok" aria-label="Follow us on TikTok">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                        </svg>
+                    </a>
+                    
+                    <a href="https://www.youtube.com/c/tastysrestaurant" target="_blank" class="social-link youtube" aria-label="Subscribe to our YouTube channel">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <div class="footer-links">
+                <a href="#" onclick="event.preventDefault(); alert('Privacy Policy page would go here');">Privacy</a>
+                <a href="#" onclick="event.preventDefault(); alert('Terms page would go here');">Terms</a>
+                <a href="#" onclick="event.preventDefault(); alert('Contact page would go here');">Contact</a>
+            </div>
+            
+            <div class="footer-copyright">
+                © 2025 Tasty's Restaurant. All rights reserved. | Designed by <a href="https://templatemo.com" target="_blank">TemplateMo</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        ↑
+    </div>
+
+    <script>
+        let currentImage = 0;
+        let autoRotateInterval = null;
+        let isAutoRotating = false;
+
+        // Menu interaction
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (!this.classList.contains('external')) {
+                    e.preventDefault();
+                    document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const target = this.getAttribute('href');
+                    if (target) {
+                        const section = document.querySelector(target);
+                        if (section) {
+                            const offsetTop = section.offsetTop - 80;
+                            window.scrollTo({
+                                top: offsetTop,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                }
+            });
+        });
+
+        // Scroll effects
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const scrollToTop = document.getElementById('scrollToTop');
+            
+            if (window.scrollY > 50) {
+                header.style.transform = 'translateY(0)';
+                header.style.background = 'rgba(20, 20, 20, 0.98)';
+            } else {
+                header.style.background = 'rgba(34, 34, 34, 0.95)';
+            }
+
+            if (window.scrollY > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top functionality
+        document.getElementById('scrollToTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+       
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNavDots();
+        });
+    </script>
+</body>
+</html>
